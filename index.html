@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iftar Dawat Invitation</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:linear-gradient(180deg,#020024,#090979,#000);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:white;
+}
+
+/* moon */
+
+.moon{
+position:absolute;
+top:60px;
+right:60px;
+width:80px;
+height:80px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 40px white;
+}
+
+/* lanterns */
+
+.lantern{
+position:absolute;
+top:-100px;
+width:30px;
+height:50px;
+background:gold;
+border-radius:5px;
+animation:float 6s infinite ease-in-out;
+}
+
+.l1{left:10%; animation-delay:0s;}
+.l2{left:30%; animation-delay:1s;}
+.l3{left:60%; animation-delay:2s;}
+.l4{left:80%; animation-delay:3s;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(40px)}
+100%{transform:translateY(0)}
+}
+
+/* card */
+
+.card{
+width:320px;
+height:440px;
+perspective:1200px;
+z-index:10;
+}
+
+.inner{
+width:100%;
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+transition:1.2s;
+}
+
+.card.open .inner{
+transform:rotateY(180deg);
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:20px;
+backface-visibility:hidden;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+
+.front{
+background:linear-gradient(45deg,#0f2027,#203a43,#2c5364);
+}
+
+.back{
+background:linear-gradient(45deg,#1a2980,#26d0ce);
+transform:rotateY(180deg);
+}
+
+button{
+padding:12px 24px;
+border:none;
+border-radius:30px;
+background:#ffd369;
+font-weight:bold;
+cursor:pointer;
+margin-top:20px;
+font-size:16px;
+}
+
+h1{
+margin-bottom:10px;
+}
+
+p{
+margin:6px;
+}
+
+.small{
+font-size:14px;
+opacity:0.9;
+}
+
+/* mobile */
+
+@media(max-width:500px){
+
+.card{
+width:90%;
+height:440px;
+}
+
+.moon{
+right:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="lantern l1"></div>
+<div class="lantern l2"></div>
+<div class="lantern l3"></div>
+<div class="lantern l4"></div>
+
+<div class="card" id="card">
+<div class="inner">
+
+<!-- FRONT PAGE -->
+
+<div class="page front">
+
+<h1>🌙 Ramadan Mubarak 🌙</h1>
+
+<p>With the blessings of this ramadan month,</p>
+<p>we warmly invite you to join us</p>
+<p>for a special Iftar feast.</p>
+
+<p class="small">
+Your presence will make our evening  
+more joyful and blessed.
+</p>
+
+<button onclick="openCard()">Open Invitation</button>
+
+</div>
+
+<!-- BACK PAGE -->
+
+<div class="page back">
+
+<h1>✨ Iftar Dawat Invitation ✨</h1>
+
+<p><b>Assalamu Alaikum!</b></p>
+
+<p>We are delighted to invite you</p>
+<p>to join us for Iftar.</p>
+
+<p>Let us break our fast together</p>
+<p>and share the blessings of Ramadan.</p>
+
+<br>
+
+<p>📅 <b>Date:</b> Tomorrow</p>
+<p>⏰ <b>Time:</b> Maghrib</p>
+
+
+<br>
+
+<p class="small">We will be honored by your presence ❤️</p>
+
+</div>
+
+</div>
+</div>
+
+<audio id="nasheed">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7f0e9d9d46.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function openCard(){
+document.getElementById("card").classList.add("open");
+document.getElementById("nasheed").play();
+}
+
+</script>
+
+</body>
+</html>
